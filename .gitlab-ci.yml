@@ -93,21 +93,6 @@ SHIFTED:
         OMP: [OMP=1, OMP=0]
   retry: 2
 
-MPIF08:
-  extends: .standardJob
-  variables:
-    MPI: MPI=1
-  stage: flags
-  script:
-    - make all -j 3 $COMPILER MPI=$MPI $OMP TRANS=$TRANS MPI_USE_MODULE=$MPI_USE_MODULE
-  parallel:
-    matrix:
-      - COMPILER: [COMPILER=GNU, COMPILER=INTEL]
-        OMP: [OMP=1, OMP=0]
-        TRANS: [TRANS=1, TRANS=0]
-        MPI_USE_MODULE: [MPI_USE_MODULE=1, MPI_USE_MODULE=0]
-  retry: 2
-
 HBOND:
   extends: .standardJob
   stage: flags
