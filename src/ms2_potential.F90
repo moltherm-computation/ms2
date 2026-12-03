@@ -38,7 +38,7 @@ module ms2_potential
   use ms2_molecule
   use ms2_site
 
-#if MPI_VER > 0 && defined(MPI_USE_MODULE)
+#if MPI_VER > 0
   use mpi_f08
 #endif
 
@@ -4042,11 +4042,6 @@ loop2:  do j = 1, N2
   subroutine TPotEATM3B_Force( this, EPot, Virial, d2EpotdV2, BoxLength )
 
     implicit none
-
-  ! Include MPI header
-#if MPI_VER > 0 && !defined(MPI_USE_MODULE)
-  include 'mpif.h'
-#endif
 
     ! Declare arguments
     type(TPotEATM3B)         :: this

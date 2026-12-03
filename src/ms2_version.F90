@@ -8,7 +8,7 @@
 
 module ms2_version
 
-  character(*), parameter :: VersionString = '5.024' 
-  real(4)                :: ms2VersionNr = 5.024
+  character(*), parameter :: VersionString = '5.025' 
+  real(4)                :: ms2VersionNr = 5.025
 
 end module ms2_version 
